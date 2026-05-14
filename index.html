@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curbside — Your calendar. Your map. Your neighborhood.</title>
+  <meta name="description" content="Curbside is the family calendar that finally understands where you live. Every event pinned to a real location. See your day play out on a map." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0C1C14;
+      --bg2: #112018;
+      --bg3: #0a1710;
+      --green: #4CAF82;
+      --green-light: #7EC8A0;
+      --cream: #F0EDE6;
+      --cream-dim: #c8c4bc;
+      --accent: #2ECC71;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(12,28,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(78,175,130,0.12);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--green); }
+
+    nav a.nav-link {
+      color: var(--cream-dim);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    nav a.nav-link:hover { color: var(--green-light); }
+
+    .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+
+    .btn {
+      display: inline-block;
+      background: var(--green);
+      color: #0C1C14;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .btn:hover { background: var(--green-light); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--green-light);
+      border: 1px solid var(--green);
+    }
+    .btn-outline:hover { background: rgba(78,175,130,0.1); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(46,204,113,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(78,175,130,0.05) 0%, transparent 60%);
+    }
+
+    /* Subtle grid texture */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(78,175,130,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(78,175,130,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--green);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--green-light);
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--cream-dim);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta .btn { font-size: 1rem; padding: 0.8rem 2rem; }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--cream-dim);
+      opacity: 0.6;
+    }
+
+    /* MAP MOCKUP */
+    .hero-visual {
+      position: absolute;
+      right: -2%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48%;
+      max-width: 620px;
+      opacity: 0.85;
+    }
+
+    .map-frame {
+      background: #112018;
+      border-radius: 20px;
+      border: 1px solid rgba(78,175,130,0.2);
+      padding: 1.5rem;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(78,175,130,0.1);
+    }
+
+    .map-inner {
+      background: #0d1f15;
+      border-radius: 12px;
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Fake map roads */
+    .map-road {
+      position: absolute;
+      background: rgba(78,175,130,0.12);
+    }
+    .map-road.h { height: 2px; left: 0; right: 0; }
+    .map-road.v { width: 2px; top: 0; bottom: 0; }
+
+    /* Map pins */
+    .map-pin {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: pin-float 3s ease-in-out infinite;
+    }
+    .map-pin:nth-child(even) { animation-delay: -1.5s; }
+
+    @keyframes pin-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .pin-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .pin-dot-inner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      transform: rotate(45deg);
+    }
+    .pin-label {
+      margin-top: 6px;
+      background: rgba(12,28,20,0.9);
+      border: 1px solid rgba(78,175,130,0.3);
+      color: var(--cream);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .pin-green .pin-dot { background: var(--green); }
+    .pin-teal .pin-dot { background: #2196A0; }
+    .pin-amber .pin-dot { background: #E8A838; }
+
+    /* Route line */
+    .map-route {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
+    /* SECTION STYLES */
+    section {
+      padding: 6rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 1.25rem;
+    }
+
+    h2 em { font-style: italic; color: var(--green-light); }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--cream-dim);
+      max-width: 520px;
+      margin-bottom: 3.5rem;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--bg2);
+      border: 1px solid rgba(78,175,130,0.12);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      border-color: rgba(78,175,130,0.35);
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(78,175,130,0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.3rem;
+    }
+
+    .feature-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--cream-dim);
+      line-height: 1.7;
+    }
+
+    /* HOW IT WORKS */
+    .how-section {
+      background: var(--bg2);
+      border-top: 1px solid rgba(78,175,130,0.08);
+      border-bottom: 1px solid rgba(78,175,130,0.08);
+      padding: 6rem 3rem;
+    }
+
+    .how-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(78,175,130,0.2);
+      line-height: 1;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--cream-dim);
+      line-height: 1.7;
+    }
+
+    /* FREE BANNER */
+    .free-section {
+      text-align: center;
+      padding: 6rem 3rem;
+    }
+
+    .free-badge {
+      display: inline-block;
+      background: rgba(78,175,130,0.12);
+      border: 1px solid rgba(78,175,130,0.3);
+      color: var(--green-light);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .free-section h2 { margin: 0 auto 1rem; max-width: 600px; }
+    .free-section p { color: var(--cream-dim); max-width: 480px; margin: 0 auto 2.5rem; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(78,175,130,0.1);
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    footer .logo span { color: var(--green); }
+
+    footer nav { display: flex; gap: 2rem; }
+    footer nav a {
+      font-size: 0.82rem;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer nav a:hover { color: var(--green-light); }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--cream-dim);
+      opacity: 0.5;
+    }
+
+    /* ANIMATIONS */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .fade-up:nth-child(1) { animation-delay: 0.1s; }
+    .fade-up:nth-child(2) { animation-delay: 0.2s; }
+    .fade-up:nth-child(3) { animation-delay: 0.3s; }
+    .fade-up:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { padding: 7rem 1.5rem 10rem; }
+      .hero-visual { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .how-section { padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Curbside<span>.</span></a>
+  <div class="nav-links">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#how" class="nav-link">How it works</a>
+    <a href="privacy.html" class="nav-link">Privacy</a>
+    <a href="#download" class="btn btn-outline">Get the app</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">Family + Neighborhood App</div>
+    <h1 class="fade-up">Your calendar<br>lives on a <em>map.</em></h1>
+    <p class="hero-sub fade-up">Curbside is the family scheduling app that finally understands where you live. Every event pinned to a real location — see your day play out as a route before it happens.</p>
+    <div class="hero-cta fade-up">
+      <a href="#download" class="btn">Download free →</a>
+      <span class="hero-note">Free forever. No subscription.</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="map-frame">
+      <div class="map-inner">
+        <!-- Roads -->
+        <div class="map-road h" style="top:30%"></div>
+        <div class="map-road h" style="top:55%"></div>
+        <div class="map-road h" style="top:75%"></div>
+        <div class="map-road v" style="left:25%"></div>
+        <div class="map-road v" style="left:55%"></div>
+        <div class="map-road v" style="left:78%"></div>
+
+        <!-- Route SVG -->
+        <svg class="map-route" viewBox="0 0 400 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 80 290 Q 80 210 160 210 Q 220 210 220 165 Q 220 120 300 120" stroke="#4CAF82" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.6"/>
+        </svg>
+
+        <!-- Pins -->
+        <div class="map-pin pin-green" style="left:14%;top:62%">
+          <div class="pin-dot"><div class="pin-dot-inner"></div></div>
+          <div class="pin-label">🏠 Home</div>
+        </div>
+        <div class="map-pin pin-teal" style="left:43%;top:38%">
+          <div class="pin-dot"><div class="pin-dot-inner"></div></div>
+          <div class="pin-label">⚽ Soccer 4pm</div>
+        </div>
+        <div class="map-pin pin-amber" style="left:66%;top:22%">
+          <div class="pin-dot"><div class="pin-dot-inner"></div></div>
+          <div class="pin-label">🎂 Party 6pm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">What makes Curbside different</div>
+  <h2>Two views.<br><em>One truth.</em></h2>
+  <p class="section-sub">The calendar and the map show the same data — filtered by time or filtered by place. They're always in sync.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🗺️</div>
+      <h3>Map + Calendar, linked</h3>
+      <p>Tap an event on the calendar and the map zooms to it. Tap a pin on the map and the calendar scrolls to that time slot. One edit updates both.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">▶️</div>
+      <h3>Play your day</h3>
+      <p>Open the Day tab and watch your schedule animate as a route on the map — drive times, transitions, and stops all visualized before you leave the house.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔔</div>
+      <h3>Time to leave alerts</h3>
+      <p>Curbside watches your upcoming events and notifies you when it's time to head out, based on real drive time in current traffic.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👥</div>
+      <h3>Groups for everything</h3>
+      <p>Household, sports team, neighborhood, bus stop — each group is its own calendar filter and map layer. See all or zoom into just what matters.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📍</div>
+      <h3>Pins beyond events</h3>
+      <p>Drop a pin for a lost dog, a free couch at the curb, or a safety alert. Your neighborhood, on a map, in real time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🆓</div>
+      <h3>Free. Actually free.</h3>
+      <p>No subscription, no freemium wall, no ads. Curbside is free to download and free to use. Full stop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="how-section" id="how">
+  <div class="how-inner">
+    <div class="section-label">Getting started</div>
+    <h2>Up and running<br>in <em>minutes.</em></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Download Curbside</h3>
+        <p>Free on the App Store and Google Play. Create your account with just an email address.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Create your household group</h3>
+        <p>Add your family members. Every event you drop becomes visible to your household automatically.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Drop your first pin</h3>
+        <p>Type an address or tap the map. Add a date and time and it's an event — on the calendar and the map instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Play your day</h3>
+        <p>Open the Day tab any morning and watch your schedule come to life as a route. Know exactly when to leave.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FREE CTA -->
+<div class="free-section" id="download">
+  <div class="free-badge">Free forever</div>
+  <h2>Your neighborhood is waiting.</h2>
+  <p>Download Curbside and see your family's life the way it actually exists — in time and in space.</p>
+  <a href="#" class="btn" style="font-size:1rem; padding: 0.85rem 2.2rem;">Download for Android →</a>
+</div>
+
+<footer>
+  <div class="logo">Curbside<span>.</span></div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
+  <p>© 2026 Launch Basis LLC</p>
+</footer>
+
+</body>
+</html>
